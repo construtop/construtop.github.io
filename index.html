@@ -262,6 +262,14 @@ svg.ico{width:1.15em;height:1.15em;vertical-align:-.2em;flex-shrink:0}
 .pol-cab button{background:none;border:none;color:#fff;font-size:1.2rem;cursor:pointer}
 .pol-txt{padding:18px;font-size:.92rem;color:var(--txt)}
 .pol-txt p{margin-bottom:12px}
+.vprev{display:block;position:relative;width:calc(100% + 44px);margin:-22px -22px 16px;aspect-ratio:4/3;border:0;padding:0;cursor:pointer;overflow:hidden;border-radius:10px 10px 0 0;background:#03211c}
+.vprev img{width:100%;height:100%;object-fit:cover;object-position:center 40%;display:block;transition:transform .5s}
+.vprev:hover img{transform:scale(1.05)}
+.vprev .bt{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:rgba(214,58,58,.95);box-shadow:0 0 0 8px rgba(214,58,58,.25)}
+.vprev .bt::after{content:"";position:absolute;left:23px;top:18px;border-left:17px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent}
+.vprev .dur{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#fff;font:700 .8rem 'Montserrat';text-align:left}
+.app:has(.vprev) .estado{z-index:2;top:12px;right:12px}
+.app:has(.vprev) .ico{display:none}
 .ver-vid{display:flex;align-items:center;gap:10px;width:100%;background:var(--negro);color:#fff;border:none;border-radius:8px;padding:12px 14px;margin:0 0 12px;cursor:pointer;font-family:'Montserrat';font-weight:700;font-size:.9rem;transition:.25s}
 .ver-vid span{width:30px;height:30px;border-radius:50%;background:var(--rojo);display:grid;place-items:center;font-size:.8rem}
 .ver-vid:hover{background:var(--teal)}
@@ -714,8 +722,6 @@ footer{background:#000;color:#9aa8a4;padding:44px 0 30px;font-size:.88rem}
       <h2 class="titulo" id="appsTit">Apps topográficas <em>hechas por topógrafos</em></h2>
       <p class="sub" id="appsSub">Estamos preparando el lanzamiento de nuestras herramientas Android para el trabajo real de campo. Mira los videos, conoce lo que hace cada una y aparta tu lugar para ser de los primeros en tenerlas.</p>
     </div>
-    <div class="vids-cab rev"><h3>Mira las apps <em>funcionando de verdad</em></h3><div class="vids-nav"><button id="vPrev" aria-label="Anterior">‹</button><button id="vNext" aria-label="Siguiente">›</button></div></div>
-    <div class="vids rev" id="vids" tabindex="0" aria-label="Comerciales de las apps"></div>
     <div class="apps rev" id="listaApps"></div>
 
     <div class="lanz rev" id="appsLanz"><b><i class="ico-s" data-i="cohete"></i> Lanzamiento próximo</b><span>Escríbenos y te avisamos primero cuando salgan al mercado.</span><a class="btn btn-t" id="btnLanz" target="_blank" rel="noopener">Quiero ser de los primeros</a></div>
@@ -1034,15 +1040,16 @@ function pintarApps(){
   DATOS.apps.forEach((a,i)=>{
     const lanz=DATOS.modo!=="venta",nom=nomApp(a);
     const est=lanz?{t:"Próximamente",c:"est-pr",b:"Quiero ser de los primeros",venta:1,lz:1}:(ESTADOS[a.estado]||ESTADOS.disponible);
+    const DURA={calcutop:"1:24",coltop:"1:20",constopgps:"1:03",cadtop:"1:06",convertop:"1:04",nivtop:"1:14",survtop:"0:50",ofitop:"0:56"};
+    const prev=a.video?`<button class="vprev" data-i="${i}" aria-label="Ver video de ${esc(nom)}"><img loading="lazy" src="${esc(a.poster||"")}" alt=""><span class="bt"></span><span class="dur">▶ Ver la app funcionando${DURA[a.id]?" · "+DURA[a.id]:""}</span></button>`:"";
     const ico=a.logo?`<div class="ico"><img src="${esc(a.logo)}" alt="${esc(nom)}"></div>`:`<div class="ico prov">${iniApp(a)}</div>`;
-    $("listaApps").innerHTML+=`<div class="app ${est.venta?"":"app-off"}"><span class="estado ${est.c}">${est.t}</span>${ico}
+    $("listaApps").innerHTML+=`<div class="app ${est.venta?"":"app-off"}"><span class="estado ${est.c}">${est.t}</span>${prev}${ico}
      <h3>${esc(a.n)}<i>${esc(a.t)}</i></h3><p>${esc(a.desc)}</p>
-     ${a.video?`<button class="ver-vid" data-i="${i}"><span>${ICO("play")}</span> Ver video de la app</button>`:""}
      ${(a.fun||[]).length?`<button class="ver-fun" data-i="${i}">Ver funciones ▾</button><ul class="fun">${a.fun.map(f=>`<li>${esc(f)}</li>`).join("")}</ul>`:""}
      <a class="btn btn-o" target="_blank" rel="noopener" href="${wa(WA_TOPO,est.lz?"Hola, quiero ser de los primeros en tener la app "+nom+". Avísenme del lanzamiento.":(est.venta?"Hola, quiero información de la app ":"Hola, avísenme cuando esté lista la app ")+nom)}">${est.b}</a></div>`;
     if(est.venta&&!lanz)$("appSel").innerHTML+=`<option>${esc(nom)}</option>`;
   });
-  $("listaApps").querySelectorAll(".ver-vid").forEach(b=>b.onclick=()=>verVideo(DATOS.apps[+b.dataset.i]));
+  $("listaApps").querySelectorAll(".vprev").forEach(b=>b.onclick=()=>verVideo(DATOS.apps[+b.dataset.i]));
   $("listaApps").querySelectorAll(".ver-fun").forEach(b=>b.onclick=()=>{const c=b.parentElement;c.classList.toggle("ab");b.textContent=c.classList.contains("ab")?"Ocultar funciones ▴":"Ver funciones ▾";});
   if(!$("appSel").innerHTML)$("appSel").innerHTML="<option>—</option>";
   const lz=DATOS.modo!=="venta";
@@ -1401,17 +1408,6 @@ document.querySelectorAll(".rev").forEach(el=>io.observe(el));
   };
 })();
 </script>
-<script>{
-const DUR={calcutop:"1:24",coltop:"1:20",constopgps:"1:03",cadtop:"1:06",convertop:"1:04",nivtop:"1:14",survtop:"0:50",ofitop:"0:56"};
-function pintarVids(){const c=document.getElementById("vids");if(!c||typeof DATOS==="undefined")return;
- const L=DATOS.apps.map((a,i)=>({a,i})).filter(x=>x.a.video);
- c.innerHTML=L.map(({a,i})=>`<button class="vc" data-i="${i}" aria-label="Ver video de ${esc(nomApp(a))}"><img loading="lazy" src="${esc(a.poster||"")}" alt=""><span class="pr">${a.id==="survtop"?"En pruebas":"Muy pronto"}</span><span class="bt"></span><span class="pl">${esc(nomApp(a))}<small>${DUR[a.id]||""} · app real en pantalla</small></span></button>`).join("");
- c.querySelectorAll(".vc").forEach(b=>b.onclick=()=>verVideo(DATOS.apps[+b.dataset.i]));}
-const paso=d=>{const c=document.getElementById("vids");const w=c.querySelector(".vc");c.scrollBy({left:d*((w?w.offsetWidth:180)+14)*2,behavior:"smooth"});};
-document.getElementById("vPrev").onclick=()=>paso(-1);document.getElementById("vNext").onclick=()=>paso(1);
-document.getElementById("vids").addEventListener("keydown",e=>{if(e.key==="ArrowRight"){paso(1);e.preventDefault()}if(e.key==="ArrowLeft"){paso(-1);e.preventDefault()}});
-if(typeof pintarApps==="function"){const _p=pintarApps;pintarApps=function(){_p.apply(this,arguments);pintarVids();};}
-pintarVids();
-}</script>
+
 </body>
 </html>
