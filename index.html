@@ -330,6 +330,29 @@ svg.ico{width:1.15em;height:1.15em;vertical-align:-.2em;flex-shrink:0}
 .norma{display:inline-block;background:#e1f4ef;color:var(--teal);font-size:.74rem;padding:3px 10px;border-radius:12px;margin:0 4px 8px 0;font-weight:700}
 .nota{font-size:.82rem;color:var(--muted);margin-top:16px;font-style:italic}
 
+/* ===== ASISTENTE ===== */
+.asis{min-height:420px}
+.as-cab{display:flex;align-items:center;gap:10px}
+.as-cab h3{margin:0}
+.as-cab small{color:var(--muted);font-size:.8rem}
+.as-atras{width:36px;height:36px;border-radius:50%;border:1px solid var(--linea);background:#fff;font-size:1.4rem;line-height:1;cursor:pointer;color:var(--teal);flex:none}
+.as-prog{height:6px;background:var(--gris);border-radius:6px;margin:14px 0 18px;overflow:hidden}
+.as-prog span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--teal2));transition:width .35s}
+#asisCuerpo h4{font-family:'Montserrat';font-weight:800;font-size:1.1rem;margin-bottom:12px;color:var(--negro)}
+.as-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.as-sv{display:flex;align-items:center;gap:8px;text-align:left;background:var(--gris);border:1.5px solid var(--linea);border-radius:8px;padding:11px 10px;cursor:pointer;font:600 .86rem 'Inter';color:var(--txt);transition:.2s}
+.as-sv svg.ico{width:22px;height:22px;color:var(--teal)}
+.as-sv:hover,.as-sv.on,.as-op:hover,.as-op.on{border-color:var(--teal);background:#e1f4ef}
+.as-ops{display:flex;flex-direction:column;gap:8px}
+.as-ops.dos{flex-direction:row;margin:10px 0}
+.as-ops.dos .as-op{flex:1}
+.as-op{text-align:left;background:var(--gris);border:1.5px solid var(--linea);border-radius:8px;padding:13px 14px;cursor:pointer;font:600 .95rem 'Inter';color:var(--txt);transition:.2s}
+.as-sig{width:100%;justify-content:center;margin-top:12px}
+.as-err{color:#b3261e;font-size:.85rem;margin-top:8px}
+.as-res{white-space:pre-wrap;font:500 .88rem/1.5 'Inter';background:var(--gris);border:1px solid var(--linea);border-radius:8px;padding:14px;margin-bottom:4px}
+.as-nota{font-size:.8rem;color:var(--muted);margin-top:10px;text-align:center}
+.as-link{display:block;margin:10px auto 0;background:none;border:none;color:var(--teal);font-weight:700;cursor:pointer;text-decoration:underline}
+@media(max-width:420px){.as-grid{grid-template-columns:1fr}}
 /* ===== CONTACTO ===== */
 .lineas{display:grid;gap:14px;margin-top:24px}
 .lin{display:flex;gap:16px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:16px;transition:.25s}
@@ -866,16 +889,11 @@ footer{background:#000;color:#9aa8a4;padding:44px 0 30px;font-size:.88rem}
         <a class="lin" id="linFb" target="_blank" rel="noopener"><div class="ic"><i class="ico-s" data-i="fb"></i></div><div><small>Facebook</small><b>CONSTRUTOP M&amp;T S.A.S</b><em>Síguenos y mira nuestras obras</em></div></a>
       </div>
     </div>
-    <form class="form rev" id="form">
-      <h3>Cuéntanos tu proyecto</h3>
-      <label>Nombre</label><input id="fNom" required placeholder="Tu nombre">
-      <label>Servicio</label><select id="fServ"></select>
-      <label>Ubicación del proyecto</label><input id="fUb" placeholder="Municipio / departamento">
-      <label>Mensaje</label><textarea id="fMsg" rows="4" placeholder="Qué quieres construir o medir, área aproximada, plazos..."></textarea>
-      <label class="acepto"><input type="checkbox" id="fAcep" required> Acepto la <a href="#" class="verPol">política de tratamiento de datos personales</a>.</label>
-      <button class="btn btn-t" type="submit">Enviar por WhatsApp</button>
-      <p class="aviso">Se envía a la línea que corresponde al servicio elegido.</p>
-    </form>
+    <div class="form asis rev" id="asis">
+      <div class="as-cab"><button type="button" class="as-atras" id="asisAtras" aria-label="Atrás">‹</button><div><h3>Cotiza en 1 minuto</h3><small id="asisPaso"></small></div></div>
+      <div class="as-prog"><span id="asisBarra"></span></div>
+      <div id="asisCuerpo"></div>
+    </div>
   </div>
 </section>
 
@@ -893,6 +911,7 @@ footer{background:#000;color:#9aa8a4;padding:44px 0 30px;font-size:.88rem}
 
 <div class="wa">
   <div class="wa-menu" id="waMenu">
+    <a id="waCotiza" href="#contacto"><b><i class="ico-s" data-i="clip"></i> Cotiza en 1 minuto</b>Te guiamos paso a paso</a>
     <a id="waObras" target="_blank" rel="noopener"><b><i class="ico-s" data-i="grua"></i> Obras civiles</b>+57 312 643 7690</a>
     <a id="waTopo" target="_blank" rel="noopener"><b><i class="ico-s" data-i="escuadra"></i> Topografía y apps</b>+57 350 753 5677</a>
   </div>
@@ -973,15 +992,13 @@ function verServ(i){
   $("servDet").innerHTML=`<div class="serv-det"><div class="serv-img">${fondo(s,G.tipo,i)}<div class="eti">${s.n}</div></div>
    <div class="serv-txt"><p>${s.d}</p><ul>${s.l.map(x=>`<li>${x}</li>`).join("")}</ul>
    <div class="linea-c"><b>Línea de atención:</b> ${G.n} · ${tel}</div>
-   <a class="btn btn-t" target="_blank" rel="noopener" href="${wa(G.num,"Hola CONSTRUTOP, quiero cotizar: "+s.n)}">Cotizar este servicio</a></div></div>`;
+   <a class="btn btn-t cotiza-serv" href="#contacto" data-s="${s.n}">Cotizar este servicio</a></div></div>`;
 }
 grupos.forEach((g,j)=>{
   const b=document.createElement("button");b.className="grupo";
   b.innerHTML=`${ICO(g.ic)} ${g.n} <small>${j===0?"Principal":"Especialidad"}</small>`;
   b.onclick=()=>verGrupo(j);$("grupos").appendChild(b);
-  g.s.forEach(s=>$("fServ").innerHTML+=`<option data-num="${g.num}">${s.n}</option>`);
 });
-$("fServ").innerHTML+=`<option data-num="${WA_OBRAS}">Otro</option>`;
 verGrupo(0);
 document.querySelectorAll(".pie a[data-g]").forEach(a=>a.addEventListener("click",()=>verGrupo(+a.dataset.g)));
 
@@ -1120,13 +1137,100 @@ document.querySelectorAll(".acord-h").forEach(h=>h.onclick=()=>{
   a.classList.toggle("ab");b.style.maxHeight=a.classList.contains("ab")?b.scrollHeight+"px":0;
 });
 
-/* ======= FORMULARIO → WhatsApp de la línea correcta ======= */
-$("form").onsubmit=e=>{
-  e.preventDefault();
-  const op=$("fServ").selectedOptions[0];
-  const t=`Hola CONSTRUTOP, soy ${$("fNom").value}.\nServicio: ${op.value}\nUbicación: ${$("fUb").value}\n${$("fMsg").value}`;
-  window.location.href=wa(op.dataset.num,t);
+/* ======= ASISTENTE DE COTIZACIÓN → WhatsApp con el cliente ya filtrado ======= */
+const ASIS={
+  servicios:[
+    {k:"vivienda",t:"Construcción de vivienda",ic:"casa",tipo:"obra"},
+    {k:"remodelacion",t:"Remodelación o ampliación",ic:"martillo",tipo:"obra"},
+    {k:"obracivil",t:"Obras civiles e infraestructura",ic:"via",tipo:"obra"},
+    {k:"diseno",t:"Diseño y planos",ic:"lapiz",tipo:"obra"},
+    {k:"suelos",t:"Estudio de suelos",ic:"capas",tipo:"obra"},
+    {k:"levantamiento",t:"Levantamiento topográfico",ic:"montana",tipo:"topo"},
+    {k:"loteo",t:"Loteo, linderos o subdivisión",ic:"mapa",tipo:"topo"},
+    {k:"replanteo",t:"Replanteo y control de obra",ic:"pin",tipo:"topo"},
+    {k:"gnss",t:"Georreferenciación GNSS",ic:"satelite",tipo:"topo"},
+    {k:"volumenes",t:"Cálculo de volúmenes",ic:"talud",tipo:"topo"},
+    {k:"apps",t:"Apps topográficas",ic:"movil",tipo:"apps"},
+    {k:"otro",t:"Otro / no estoy seguro",ic:"chat",tipo:"obra"}
+  ],
+  preguntas:{
+    obra:[
+      {k:"etapa",q:"¿En qué etapa está tu proyecto?",o:["Tengo la idea, nada más","Tengo lote, sin planos","Tengo planos, sin licencia","Tengo planos y licencia","Ya está en construcción"]},
+      {k:"area",q:"Área aproximada de la obra",o:["Menos de 60 m²","60 a 120 m²","120 a 250 m²","Más de 250 m²","No sé todavía"]},
+      {k:"presupuesto",q:"Presupuesto aproximado (opcional)",o:["Menos de $50 millones","$50 a $150 millones","$150 a $400 millones","Más de $400 millones","Prefiero no decirlo"]}
+    ],
+    topo:[
+      {k:"terreno",q:"¿Qué tipo de terreno es?",o:["Lote urbano","Lote o finca rural","Vía o franja larga","Obra en construcción"]},
+      {k:"area",q:"Tamaño aproximado",o:["Menos de 1.000 m²","1.000 m² a 1 hectárea","1 a 10 hectáreas","Más de 10 hectáreas","No sé"]},
+      {k:"para",q:"¿Para qué lo necesitas?",o:["Escrituras o compraventa","Licencia de construcción","Diseño de un proyecto","Definir linderos","Control de una obra","Otro"]}
+    ],
+    apps:[
+      {k:"app",q:"¿Qué app te interesa?",o:["CalcuTop","ColTop","ConsTop GPS","CadTop","ConverTop","NivTop","OfiTop","SurvTop GNSS","Varias / toda la familia"]},
+      {k:"uso",q:"¿Para quién es?",o:["Para mí (independiente)","Para mi empresa o equipo","Para estudiantes / formación"]}
+    ]
+  },
+  cuando:["Es urgente (esta semana)","Este mes","En 1 a 3 meses","Solo estoy cotizando"]
 };
+const MUNIS=["Medellín","Bello","Itagüí","Envigado","Sabaneta","La Estrella","Caldas","Copacabana","Girardota","Barbosa","Rionegro","Marinilla","El Carmen de Viboral","La Ceja","El Retiro","Guarne","El Santuario","Guatapé","El Peñol","San Jerónimo","Santa Fe de Antioquia","Sopetrán","Jardín","Jericó","Andes","Ciudad Bolívar","Fredonia","Santa Rosa de Osos","Yarumal","Puerto Berrío","Caucasia","Apartadó","Turbo","Carepa","Chigorodó","Necoclí"];
+let AS={paso:0,serv:null,resp:{},muni:"",zona:"",cuando:"",nombre:"",nota:""};
+function asisPasos(){const tipo=AS.serv?AS.serv.tipo:"obra";return ["serv",...ASIS.preguntas[tipo].map(p=>"q:"+p.k),"ubic","cuando","datos","fin"];}
+function asisPintar(){
+  const P=asisPasos(),p=P[AS.paso],tot=P.length-1,c=$("asisCuerpo");
+  $("asisBarra").style.width=Math.round(AS.paso/tot*100)+"%";
+  $("asisPaso").textContent=AS.paso<tot?`Paso ${AS.paso+1} de ${tot}`:"Listo";
+  $("asisAtras").style.visibility=AS.paso>0?"visible":"hidden";
+  const opc=(arr,sel,fn)=>`<div class="as-ops">${arr.map((o,i)=>`<button type="button" class="as-op ${sel===o?"on":""}" data-i="${i}">${o}</button>`).join("")}</div>`;
+  if(p==="serv"){
+    c.innerHTML=`<h4>¿Qué necesitas?</h4><div class="as-grid">${ASIS.servicios.map((s,i)=>`<button type="button" class="as-sv ${AS.serv&&AS.serv.k===s.k?"on":""}" data-i="${i}">${ICO(s.ic)}<span>${s.t}</span></button>`).join("")}</div>`;
+    c.querySelectorAll(".as-sv").forEach(b=>b.onclick=()=>{const s=ASIS.servicios[+b.dataset.i];if(!AS.serv||AS.serv.tipo!==s.tipo)AS.resp={};AS.serv=s;AS.paso++;asisPintar();});
+  }else if(p.startsWith("q:")){
+    const q=ASIS.preguntas[AS.serv.tipo].find(x=>"q:"+x.k===p);
+    c.innerHTML=`<h4>${q.q}</h4>`+opc(q.o,AS.resp[q.k]);
+    c.querySelectorAll(".as-op").forEach(b=>b.onclick=()=>{AS.resp[q.k]=q.o[+b.dataset.i];AS.paso++;asisPintar();});
+  }else if(p==="ubic"){
+    c.innerHTML=`<h4>¿Dónde es el proyecto?</h4>
+      <input id="asMuni" list="asMunis" placeholder="Municipio (ej: Rionegro)" value="${esc(AS.muni)}"><datalist id="asMunis">${MUNIS.map(m=>`<option value="${m}">`).join("")}</datalist>
+      <div class="as-ops dos">${["Zona urbana","Zona rural"].map(z=>`<button type="button" class="as-op ${AS.zona===z?"on":""}">${z}</button>`).join("")}</div>
+      <button type="button" class="btn btn-t as-sig" id="asSig">Continuar →</button><p class="as-err" id="asErr"></p>`;
+    c.querySelectorAll(".as-op").forEach(b=>b.onclick=()=>{AS.zona=b.textContent;c.querySelectorAll(".as-op").forEach(x=>x.classList.toggle("on",x===b));});
+    $("asSig").onclick=()=>{AS.muni=$("asMuni").value.trim();if(!AS.muni){$("asErr").textContent="Escribe el municipio.";return;}AS.paso++;asisPintar();};
+  }else if(p==="cuando"){
+    c.innerHTML=`<h4>¿Para cuándo lo necesitas?</h4>`+opc(ASIS.cuando,AS.cuando);
+    c.querySelectorAll(".as-op").forEach(b=>b.onclick=()=>{AS.cuando=ASIS.cuando[+b.dataset.i];AS.paso++;asisPintar();});
+  }else if(p==="datos"){
+    c.innerHTML=`<h4>Ya casi: ¿cómo te llamas?</h4>
+      <input id="asNom" placeholder="Tu nombre" value="${esc(AS.nombre)}">
+      <textarea id="asNota" rows="3" placeholder="Algo más que debamos saber (opcional)">${esc(AS.nota)}</textarea>
+      <label class="acepto"><input type="checkbox" id="asAcep"> Acepto la <a href="#" class="verPol2">política de tratamiento de datos personales</a>.</label>
+      <button type="button" class="btn btn-t as-sig" id="asSig">Ver resumen →</button><p class="as-err" id="asErr"></p>`;
+    c.querySelector(".verPol2").onclick=e=>{e.preventDefault();$("polModal").classList.add("ab");};
+    $("asSig").onclick=()=>{AS.nombre=$("asNom").value.trim();AS.nota=$("asNota").value.trim();
+      if(!AS.nombre){$("asErr").textContent="Escribe tu nombre.";return;}
+      if(!$("asAcep").checked){$("asErr").textContent="Debes aceptar la política de datos.";return;}
+      AS.paso++;asisPintar();};
+  }else{
+    const linea=AS.serv.tipo==="obra"?WA_OBRAS:WA_TOPO,tel=AS.serv.tipo==="obra"?"+57 312 643 7690":"+57 350 753 5677";
+    const preg=ASIS.preguntas[AS.serv.tipo].filter(q=>AS.resp[q.k]).map(q=>`• ${({etapa:"Etapa",area:"Área",presupuesto:"Presupuesto",terreno:"Terreno",para:"Lo necesita para",app:"App",uso:"Uso"})[q.k]||q.k}: ${AS.resp[q.k]}`);
+    const msg=["Hola CONSTRUTOP M&T 👋",`Soy ${AS.nombre} y quiero cotizar desde la página web.`,"",`📌 Servicio: ${AS.serv.t}`,...preg,`📍 Ubicación: ${AS.muni}${AS.zona?" ("+AS.zona.toLowerCase()+")":""}`,`⏱️ Para cuándo: ${AS.cuando}`,...(AS.nota?["",`📝 ${AS.nota}`]:[])].join("\n");
+    c.innerHTML=`<h4>Tu solicitud está lista ✅</h4><pre class="as-res">${esc(msg)}</pre>
+      <a class="btn btn-t as-sig" target="_blank" rel="noopener" href="${wa(linea,msg)}">Enviar por WhatsApp</a>
+      <p class="as-nota">Se envía a la línea de ${AS.serv.tipo==="obra"?"obras civiles":"topografía y apps"} (${tel}). Te respondemos lo antes posible.</p>
+      <button type="button" class="as-link" id="asOtra">Hacer otra solicitud</button>`;
+    $("asOtra").onclick=()=>{AS={paso:0,serv:null,resp:{},muni:"",zona:"",cuando:"",nombre:AS.nombre,nota:""};asisPintar();};
+  }
+}
+$("asisAtras").onclick=()=>{if(AS.paso>0){AS.paso--;asisPintar();}};
+function asisAbrir(k){
+  AS={paso:0,serv:null,resp:{},muni:"",zona:"",cuando:"",nombre:AS.nombre||"",nota:""};
+  if(k){const s=ASIS.servicios.find(x=>x.k===k);if(s){AS.serv=s;AS.paso=1;}}
+  asisPintar();$("contacto").scrollIntoView({behavior:"smooth"});
+}
+asisPintar();
+/* botones que abren el asistente */
+document.querySelectorAll('a[href="#contacto"]').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();asisAbrir();}));
+$("waCotiza").onclick=e=>{e.preventDefault();$("waMenu").classList.remove("ab");asisAbrir();};
+const MAPA_SERV={"Construcción de vivienda moderna":"vivienda","Diseño arquitectónico y planificación":"diseno","Estudios de suelos":"suelos","Obras civiles e infraestructura":"obracivil","Remodelaciones y ampliaciones":"remodelacion","Interventoría y dirección de obra":"obracivil","Medición de terrenos y fincas":"levantamiento","Loteos, subdivisiones y linderos":"loteo","Replanteo y control de obra":"replanteo","Georreferenciación GNSS RTK":"gnss","Volúmenes y cubicación":"volumenes","Software topográfico":"apps"};
+document.addEventListener("click",e=>{const b=e.target.closest(".cotiza-serv");if(b){e.preventDefault();asisAbrir(MAPA_SERV[b.dataset.s]);}});
 
 /* ======= MENÚ ======= */
 const hamb=$("hamb"),menu=$("menu");
