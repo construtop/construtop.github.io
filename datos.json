@@ -10,5 +10,10 @@
     "survtop": "actualizacion",
     "ofitop": "no_disponible"
   },
-  "galeria": []
+  "galeria": [],
+  "empresa": {
+    "correo": "construtopmyt@gmail.com",
+    "nit": "",
+    "resenas": ""
+  }
 }
