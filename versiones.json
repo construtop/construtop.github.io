@@ -1,0 +1,90 @@
+{
+  "actualizado": "2026-12-18",
+  "aviso": {
+    "id": "",
+    "titulo": "",
+    "texto": "",
+    "enlace": "",
+    "hasta": ""
+  },
+  "apps": {
+    "calcutop": {
+      "nombre": "CalcuTop Pro",
+      "version": "2.3.0",
+      "minima": "2.0.0",
+      "apk": "https://construtop.github.io/descargas/CalcuTop.apk",
+      "cambios": [
+        "Primera versión con actualización automática"
+      ]
+    },
+    "coltop": {
+      "nombre": "ColTop Pro",
+      "version": "1.0.0",
+      "minima": "1.0.0",
+      "apk": "https://construtop.github.io/descargas/ColTop.apk",
+      "cambios": []
+    },
+    "cadtop": {
+      "nombre": "CadTop",
+      "version": "3.5.0",
+      "minima": "3.5.0",
+      "apk": "https://construtop.github.io/descargas/19bfbfr3md/CadTop.apk",
+      "cambios": [
+        "Planos grandes sin congelarse al usar herramientas",
+        "Prueba Pro de 15 días o 15 usos",
+        "Reportar una falla desde Ayuda",
+        "Avisos por el canal de WhatsApp de CONSTRUTOP"
+      ]
+    },
+    "constop": {
+      "nombre": "ConsTop GPS",
+      "version": "1.0.0",
+      "minima": "1.0.0",
+      "apk": "https://construtop.github.io/descargas/ConsTopGPS.apk",
+      "cambios": []
+    },
+    "nivtop": {
+      "nombre": "NivTop Pro",
+      "version": "1.0.0",
+      "minima": "1.0.0",
+      "apk": "https://construtop.github.io/descargas/NivTop.apk",
+      "cambios": []
+    },
+    "convertop": {
+      "nombre": "ConverTop Pro",
+      "version": "1.0.0",
+      "minima": "1.0.0",
+      "apk": "https://construtop.github.io/descargas/ConverTop.apk",
+      "cambios": []
+    },
+    "ofitop": {
+      "nombre": "OfiTop",
+      "version": "1.0.0",
+      "minima": "1.0.0",
+      "apk": "https://construtop.github.io/descargas/OfiTop.apk",
+      "cambios": []
+    },
+    "survtop": {
+      "nombre": "SurvTop GNSS Pro",
+      "version": "1.0.0",
+      "minima": "1.0.0",
+      "apk": "https://construtop.github.io/descargas/SurvTop.apk",
+      "cambios": []
+    },
+    "lockytop": {
+      "nombre": "LockyTop",
+      "version": "1.0.0",
+      "minima": "1.0.0",
+      "apk": "https://construtop.github.io/descargas/LockyTop.apk",
+      "cambios": []
+    },
+    "sstop": {
+      "nombre": "SSTop",
+      "version": "0.9.0",
+      "minima": "0.9.0",
+      "apk": "https://construtop.github.io/descargas/SSTop.apk",
+      "cambios": []
+    }
+  },
+  "canal": "https://whatsapp.com/channel/0029Vb9r5UYBfxo7jG1Ywa38"
+}
