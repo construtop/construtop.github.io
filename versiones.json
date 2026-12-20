@@ -10,92 +10,100 @@
   "apps": {
     "calcutop": {
       "nombre": "CalcuTop Pro",
-      "version": "2.8",
+      "version": "2.8.1",
       "minima": "1.0.0",
       "apk": "https://construtop.github.io/descargas/19bfbfr3md/CalcuTop.apk",
       "cambios": [
+        "Prueba Pro de 15 días o 15 usos con todo desbloqueado",
+        "Avisos de actualización al abrir la app",
         "Nueva imagen CONSTRUTOP: ícono y pantalla de inicio",
-        "Soporte desde «Acerca de»: reportar fallas, quejas, sugerencias, reclamos y peticiones",
-        "Avisos de actualización y canal de WhatsApp de CONSTRUTOP"
+        "Soporte desde «Acerca de»: reportar fallas, quejas, sugerencias, reclamos y peticiones"
       ]
     },
     "coltop": {
       "nombre": "ColTop Pro",
-      "version": "3.9.1",
+      "version": "3.9.2",
       "minima": "1.0.0",
       "apk": "https://construtop.github.io/descargas/19bfbfr3md/ColTop.apk",
       "cambios": [
+        "Prueba Pro de 15 días o 15 usos con todo desbloqueado",
+        "Avisos de actualización al abrir la app",
         "Nueva imagen CONSTRUTOP: ícono y pantalla de inicio",
         "Soporte desde «Acerca de»: reportar fallas, quejas, sugerencias, reclamos y peticiones",
-        "Avisos de actualización y canal de WhatsApp de CONSTRUTOP",
         "Vías: diseño de Civil 3D (LandXML) con replanteo por abscisa, corte y chaflán",
         "Serie de ángulos, volúmenes, informe PDF y foto por punto"
       ]
     },
     "cadtop": {
       "nombre": "CadTop",
-      "version": "3.5.1",
+      "version": "3.5.2",
       "minima": "3.5.0",
       "apk": "https://construtop.github.io/descargas/19bfbfr3md/CadTop.apk",
       "cambios": [
+        "Prueba Pro de 15 días o 15 usos con todo desbloqueado",
+        "Avisos de actualización al abrir la app",
         "Nueva imagen CONSTRUTOP: ícono y pantalla de inicio",
-        "Soporte desde «Acerca de»: reportar fallas, quejas, sugerencias, reclamos y peticiones",
-        "Avisos de actualización y canal de WhatsApp de CONSTRUTOP"
+        "Soporte desde «Acerca de»: reportar fallas, quejas, sugerencias, reclamos y peticiones"
       ]
     },
     "constop": {
       "nombre": "ConsTop GPS",
-      "version": "2.6",
+      "version": "2.6.1",
       "minima": "1.0.0",
       "apk": "https://construtop.github.io/descargas/19bfbfr3md/ConsTopGPS.apk",
       "cambios": [
+        "Prueba Pro de 15 días o 15 usos con todo desbloqueado",
+        "Avisos de actualización al abrir la app",
         "Nueva imagen CONSTRUTOP: ícono y pantalla de inicio",
-        "Soporte desde «Acerca de»: reportar fallas, quejas, sugerencias, reclamos y peticiones",
-        "Avisos de actualización y canal de WhatsApp de CONSTRUTOP"
+        "Soporte desde «Acerca de»: reportar fallas, quejas, sugerencias, reclamos y peticiones"
       ]
     },
     "nivtop": {
       "nombre": "NivTop Pro",
-      "version": "2.5",
+      "version": "2.5.1",
       "minima": "1.0.0",
       "apk": "https://construtop.github.io/descargas/19bfbfr3md/NivTop.apk",
       "cambios": [
+        "Prueba Pro de 15 días o 15 usos con todo desbloqueado",
+        "Avisos de actualización al abrir la app",
         "Nueva imagen CONSTRUTOP: ícono y pantalla de inicio",
-        "Soporte desde «Acerca de»: reportar fallas, quejas, sugerencias, reclamos y peticiones",
-        "Avisos de actualización y canal de WhatsApp de CONSTRUTOP"
+        "Soporte desde «Acerca de»: reportar fallas, quejas, sugerencias, reclamos y peticiones"
       ]
     },
     "convertop": {
       "nombre": "ConverTop Pro",
-      "version": "2.2",
+      "version": "2.2.1",
       "minima": "1.0.0",
       "apk": "https://construtop.github.io/descargas/19bfbfr3md/ConverTop.apk",
       "cambios": [
+        "Prueba Pro de 15 días o 15 usos con todo desbloqueado",
+        "Avisos de actualización al abrir la app",
         "Nueva imagen CONSTRUTOP: ícono y pantalla de inicio",
-        "Soporte desde «Acerca de»: reportar fallas, quejas, sugerencias, reclamos y peticiones",
-        "Avisos de actualización y canal de WhatsApp de CONSTRUTOP"
+        "Soporte desde «Acerca de»: reportar fallas, quejas, sugerencias, reclamos y peticiones"
       ]
     },
     "ofitop": {
       "nombre": "OfiTop",
-      "version": "2.1",
+      "version": "2.1.1",
       "minima": "1.0.0",
       "apk": "https://construtop.github.io/descargas/19bfbfr3md/OfiTop.apk",
       "cambios": [
+        "Prueba Pro de 15 días o 15 usos con todo desbloqueado",
+        "Avisos de actualización al abrir la app",
         "Nueva imagen CONSTRUTOP: ícono y pantalla de inicio",
-        "Soporte desde «Acerca de»: reportar fallas, quejas, sugerencias, reclamos y peticiones",
-        "Avisos de actualización y canal de WhatsApp de CONSTRUTOP"
+        "Soporte desde «Acerca de»: reportar fallas, quejas, sugerencias, reclamos y peticiones"
       ]
     },
     "survtop": {
       "nombre": "SurvTop GNSS Pro",
-      "version": "1.5",
+      "version": "1.5.1",
       "minima": "1.0.0",
       "apk": "https://construtop.github.io/descargas/19bfbfr3md/SurvTop.apk",
       "cambios": [
+        "Prueba Pro de 15 días o 15 usos con todo desbloqueado",
+        "Avisos de actualización al abrir la app",
         "Nueva imagen CONSTRUTOP: ícono y pantalla de inicio",
-        "Soporte desde «Acerca de»: reportar fallas, quejas, sugerencias, reclamos y peticiones",
-        "Avisos de actualización y canal de WhatsApp de CONSTRUTOP"
+        "Soporte desde «Acerca de»: reportar fallas, quejas, sugerencias, reclamos y peticiones"
       ]
     },
     "sstop": {
