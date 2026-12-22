@@ -72,10 +72,11 @@
     },
     "convertop": {
       "nombre": "ConverTop Pro",
-      "version": "2.2.1",
+      "version": "2.2.2",
       "minima": "2.2.1",
       "apk": "https://construtop.github.io/descargas/19bfbfr3md/ConverTop.apk",
       "cambios": [
+        "Libreta: el número del punto ya no queda pegado en la última nota",
         "Prueba Pro de 15 días o 15 usos con todo desbloqueado",
         "Avisos de actualización al abrir la app",
         "Nueva imagen CONSTRUTOP: ícono y pantalla de inicio",
