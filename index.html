@@ -1591,42 +1591,102 @@ document.querySelectorAll(".rev").forEach(el=>io.observe(el));
 <style>
 #temporada{position:fixed;left:16px;bottom:20px;z-index:59;max-width:min(430px,calc(100vw - 100px));background:linear-gradient(135deg,#013f3e,#027B79);color:#fff;border-radius:16px;padding:12px 38px 12px 14px;box-shadow:0 8px 26px rgba(0,0,0,.28);display:flex;gap:10px;align-items:center;font-size:.92rem;line-height:1.35;border:1px solid rgba(255,215,120,.55);transform:translateY(140%);transition:transform .6s cubic-bezier(.2,.9,.3,1.2)}
 #temporada.ver{transform:none}
-#temporada .ic{font-size:1.6rem;flex-shrink:0}
+#temporada .ic{font-size:1.7rem;flex-shrink:0;cursor:pointer;animation:latir 2.4s ease-in-out infinite}
 #temporada b{color:#ffd778}
 #temporada .tx{transition:opacity .45s}
+#temporada small{display:block;opacity:.75;font-size:.75rem;margin-top:2px}
 #temporada .cerrar{position:absolute;top:6px;right:8px;background:none;border:0;color:#fff;opacity:.7;font-size:18px;cursor:pointer;padding:4px}
+@keyframes latir{0%,100%{transform:scale(1)}50%{transform:scale(1.18) rotate(-6deg)}}
 .copo{position:fixed;top:-12px;z-index:58;pointer-events:none;color:#9fd6d4;opacity:.75;animation:caer linear forwards;text-shadow:0 0 3px rgba(2,123,121,.4)}
 @keyframes caer{to{transform:translate(var(--dx),105vh) rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.copo{display:none}}
+/* guirnalda de luces bajo el encabezado */
+.guirnalda{position:absolute;left:0;right:0;bottom:-15px;height:22px;pointer-events:none;overflow:hidden}
+.guirnalda svg{position:absolute;inset:0;width:100%;height:100%}
+.guirnalda i{position:absolute;top:5px;width:9px;height:13px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;animation:brillo 1.6s ease-in-out infinite}
+.guirnalda i::before{content:"";position:absolute;top:-4px;left:2px;width:5px;height:4px;background:#555;border-radius:1px}
+@keyframes brillo{0%,100%{opacity:1;filter:brightness(1.25)}50%{opacity:.35;filter:brightness(.7)}}
+/* gorro de Navidad sobre el logo */
+.logo{position:relative}
+.gorro{position:absolute;left:4%;top:-15px;width:34px;transform:rotate(-22deg);pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25));animation:gorro 3s ease-in-out infinite}
+@keyframes gorro{0%,100%{transform:rotate(-22deg)}50%{transform:rotate(-14deg)}}
+/* cuenta regresiva */
+.cuenta2027{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(90deg,#b3261e,#d9473c);color:#fff;font-weight:700;font-size:.9rem;padding:8px 16px;border-radius:999px;margin-bottom:14px;box-shadow:0 6px 16px rgba(179,38,30,.3);cursor:pointer}
+.cuenta2027 b{color:#ffe49a}
+#confeti{position:fixed;inset:0;z-index:97;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.copo,.guirnalda i,.gorro,#temporada .ic{animation:none}}
 </style>
-<div id="temporada" role="status" hidden><span class="ic">🎄</span><span class="tx"></span><button class="cerrar" aria-label="Cerrar">×</button></div>
+<div id="temporada" role="status" hidden><span class="ic" title="Toca para celebrar">🎄</span><span class="tx"></span><button class="cerrar" aria-label="Cerrar">×</button></div>
 <script>
 (function(){
   var h=new Date(), m=h.getMonth(), d=h.getDate();
   if(!((m===11)||(m===0&&d<=10))) return;
   var anio=m===11?h.getFullYear()+1:h.getFullYear();
+  /* ---------- confeti y fuegos (toque para celebrar) ---------- */
+  var cv, cx, P=[], anim=false;
+  function celebrar(x,y,fuegos){
+    if(!cv){cv=document.createElement("canvas");cv.id="confeti";document.body.appendChild(cv);cx=cv.getContext("2d");}
+    cv.width=innerWidth;cv.height=innerHeight;
+    var C=["#027B79","#ffd778","#d9473c","#ffffff","#3fc1b8","#f2b134"], n=fuegos?70:120;
+    for(var k=0;k<n;k++){var a=Math.random()*Math.PI*2,v=(fuegos?3:4)+Math.random()*(fuegos?5:8);
+      P.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-(fuegos?0:5),c:C[k%C.length],s:3+Math.random()*5,r:Math.random()*6,vr:Math.random()*.3-.15,t:0,f:fuegos});}
+    if(!anim){anim=true;requestAnimationFrame(paso);}
+  }
+  function paso(){
+    cx.clearRect(0,0,cv.width,cv.height);
+    P=P.filter(function(p){return p.t<110&&p.y<cv.height+20;});
+    P.forEach(function(p){p.t++;p.vy+=p.f?.06:.18;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
+      cx.globalAlpha=Math.max(0,1-p.t/110);cx.fillStyle=p.c;
+      if(p.f){cx.beginPath();cx.arc(p.x,p.y,p.s*.5,0,7);cx.fill();}
+      else{cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore();}});
+    cx.globalAlpha=1;
+    if(P.length)requestAnimationFrame(paso);else{anim=false;cx.clearRect(0,0,cv.width,cv.height);}
+  }
+  function fuegos(){for(var k=0;k<6;k++)(function(k){setTimeout(function(){celebrar(innerWidth*(.15+Math.random()*.7),innerHeight*(.15+Math.random()*.35),true);},k*450);})(k);}
+  window.ctCelebrar=function(e){var x=e&&e.clientX||innerWidth/2,y=e&&e.clientY||innerHeight/2;celebrar(x,y,false);};
+  /* ---------- guirnalda de luces ---------- */
+  var cab=document.getElementById("cab");
+  if(cab){var g=document.createElement("div");g.className="guirnalda";var col=["#d9473c","#ffd778","#3fc1b8","#ffffff","#2fa84f"],w=innerWidth,n=Math.ceil(w/38),html='<svg preserveAspectRatio="none" viewBox="0 0 100 22"><path d="M0 4 '+Array.from({length:n},function(_,k){var x=(k+.5)*100/n,x2=(k+1)*100/n;return "Q"+x+" 12 "+x2+" 4";}).join(" ")+'" fill="none" stroke="#3a4a48" stroke-width=".25"/></svg>';
+    for(var k=0;k<n;k++){html+='<i style="left:calc('+((k+.5)*100/n)+'% - 4px);background:'+col[k%5]+';box-shadow:0 0 8px '+col[k%5]+';animation-delay:'+((k%3)*.5)+'s"></i>';}
+    g.innerHTML=html;cab.appendChild(g);}
+  /* ---------- gorro de Navidad en el logo ---------- */
+  var lg=document.querySelector("header .logo");
+  if(lg){var go=document.createElement("span");go.innerHTML='<svg class="gorro" viewBox="0 0 64 56" aria-hidden="true"><path d="M6 44 C14 20 30 6 50 10 C44 18 46 28 52 40 Z" fill="#d9473c"/><path d="M50 10 C56 14 58 22 56 28" fill="none" stroke="#b3261e" stroke-width="3"/><circle cx="56" cy="30" r="6" fill="#fff"/><rect x="2" y="40" width="54" height="12" rx="6" fill="#fff"/></svg>';lg.appendChild(go.firstChild);
+    lg.addEventListener("click",function(e){window.ctCelebrar(e);});}
+  /* ---------- cuenta regresiva al año nuevo ---------- */
+  var hero=document.querySelector("#inicio .hero > div")||document.querySelector("#inicio .hero");
+  if(hero&&m===11){var ch=document.createElement("div");ch.className="cuenta2027";ch.title="Toca para celebrar";hero.insertBefore(ch,hero.firstChild);
+    var fin=new Date(anio,0,1,0,0,0);
+    var tic=function(){var r=fin-new Date();if(r<=0){ch.innerHTML="🎆 <b>¡Feliz "+anio+"!</b>";fuegos();clearInterval(iv2);return;}
+      var dd=Math.floor(r/864e5),hh=Math.floor(r%864e5/36e5),mm=Math.floor(r%36e5/6e4),ss=Math.floor(r%6e4/1e3);
+      ch.innerHTML="🎆 Faltan <b>"+(dd?dd+" d ":"")+hh+" h "+("0"+mm).slice(-2)+" m "+("0"+ss).slice(-2)+" s</b> para "+anio;};
+    tic();var iv2=setInterval(tic,1000);ch.onclick=function(e){window.ctCelebrar(e);};}
+  if(m===0&&d<=2)setTimeout(fuegos,1800);
+  /* ---------- mensajes rotativos ---------- */
   var M=[
     ["🎄","<b>¡Feliz Navidad!</b> CONSTRUTOP M&T les desea paz, unión y bendiciones en cada hogar."],
     ["✨","Gracias a nuestros clientes y aliados por <b>confiar en nuestro trabajo</b> este año."],
     ["🏗️","Que en "+anio+" construyamos <b>juntos nuevos proyectos</b>, con bases firmes y medidas exactas."],
     ["🎆","<b>¡Próspero Año Nuevo "+anio+"!</b> Que cada meta llegue a buen nivel."],
-    ["📐","En "+anio+" llegan nuestras <b>apps topográficas</b>: hechas por topógrafos, para topógrafos."],
-    ["🤝","Seguimos atendiendo en temporada: <b>cotiza tu levantamiento</b> por WhatsApp."]
+    ["🚀","<b>Visión "+anio+":</b> más obras, más precisión y nuestras apps topográficas en tu celular."],
+    ["🎁","Toca el árbol 🎄 o el logo y <b>celebra con nosotros</b>."],
+    ["🤝","Seguimos atendiendo en temporada: <b>cotiza tu proyecto</b> por WhatsApp."]
   ];
   if(m===0) M.unshift(["🎆","<b>¡Feliz Año Nuevo "+anio+"!</b> Gracias por seguir construyendo con nosotros."]);
-  var c=document.getElementById("temporada"), tx=c.querySelector(".tx"), ic=c.querySelector(".ic"), k=0, t;
-  try{ if(sessionStorage.getItem("ct_temp_x")) return; }catch(e){}
+  var c=document.getElementById("temporada"), tx=c.querySelector(".tx"), ic=c.querySelector(".ic"), k=0, t, cerrado=false;
+  try{ cerrado=!!sessionStorage.getItem("ct_temp_x"); }catch(e){}
+  ic.onclick=function(e){window.ctCelebrar(e);};
   function poner(){ tx.style.opacity=0; setTimeout(function(){ ic.textContent=M[k][0]; tx.innerHTML=M[k][1]; tx.style.opacity=1; k=(k+1)%M.length; },450); }
-  c.hidden=false; poner(); setTimeout(function(){c.classList.add("ver");},1500); t=setInterval(poner,7000);
-  c.querySelector(".cerrar").onclick=function(){ c.classList.remove("ver"); clearInterval(t); try{sessionStorage.setItem("ct_temp_x","1");}catch(e){} };
-  /* nieve suave: pocos copos, solo al cargar, sin estorbar */
-  var n=0, sim=["❄","❅","✦"], iv=setInterval(function(){
-    if(++n>28){clearInterval(iv);return;}
-    var e=document.createElement("span"); e.className="copo"; e.textContent=sim[n%3];
+  if(!cerrado){ c.hidden=false; poner(); setTimeout(function(){c.classList.add("ver");},1500); t=setInterval(poner,7000);
+    c.querySelector(".cerrar").onclick=function(){ c.classList.remove("ver"); clearInterval(t); try{sessionStorage.setItem("ct_temp_x","1");}catch(e){} }; }
+  /* ---------- nieve suave y continua (pocos copos a la vez) ---------- */
+  var n2=0, sim=["❄","❅","✦"];
+  function copo(){ if(document.hidden||document.querySelectorAll(".copo").length>22) return;
+    var e=document.createElement("span"); e.className="copo"; e.textContent=sim[n2++%3];
     e.style.left=Math.random()*100+"vw"; e.style.fontSize=(10+Math.random()*12)+"px";
-    e.style.setProperty("--dx",(Math.random()*80-40)+"px"); e.style.animationDuration=(7+Math.random()*6)+"s";
-    document.body.appendChild(e); setTimeout(function(){e.remove();},14000);
-  },350);
+    e.style.setProperty("--dx",(Math.random()*80-40)+"px"); e.style.animationDuration=(8+Math.random()*7)+"s";
+    document.body.appendChild(e); setTimeout(function(){e.remove();},16000); }
+  for(var q=0;q<14;q++) setTimeout(copo,q*300);
+  setInterval(copo,1100);
 })();
 </script>
 </body>
