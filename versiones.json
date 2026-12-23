@@ -85,10 +85,11 @@
     },
     "ofitop": {
       "nombre": "OfiTop",
-      "version": "2.1.1",
+      "version": "2.1.2",
       "minima": "2.1.1",
       "apk": "https://construtop.github.io/descargas/19bfbfr3md/OfiTop.apk",
       "cambios": [
+        "Buscar: las flechas ya no abren el teclado, se ve más texto",
         "Prueba Pro de 15 días o 15 usos con todo desbloqueado",
         "Avisos de actualización al abrir la app",
         "Nueva imagen CONSTRUTOP: ícono y pantalla de inicio",
