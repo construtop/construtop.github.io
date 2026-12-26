@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-20",
+  "actualizado": "2026-12-26",
   "aviso": {
     "id": "",
     "titulo": "",
@@ -85,15 +85,16 @@
     },
     "ofitop": {
       "nombre": "OfiTop",
-      "version": "2.1.2",
-      "minima": "2.1.1",
+      "version": "2.2.1",
+      "minima": "2.2.1",
       "apk": "https://construtop.github.io/descargas/19bfbfr3md/OfiTop.apk",
       "cambios": [
-        "Buscar: las flechas ya no abren el teclado, se ve más texto",
-        "Prueba Pro de 15 días o 15 usos con todo desbloqueado",
-        "Avisos de actualización al abrir la app",
-        "Nueva imagen CONSTRUTOP: ícono y pantalla de inicio",
-        "Soporte desde «Acerca de»: reportar fallas, quejas, sugerencias, reclamos y peticiones"
+        "Viáticos: base recibida, consumo de cada categoría y saldo a devolver o a reembolsar",
+        "El teclado sale solo con doble toque en la celda",
+        "Al editar una fórmula se ven sus celdas en colores, con el nombre de cada una",
+        "Ancho de columna y alto de fila arrastrando el borde (doble toque = ajuste automático)",
+        "Combinar y centrar celdas · Ajustar texto · Alto de fila",
+        "Teclado OfiTop más compacto y con botón para ocultarlo"
       ]
     },
     "survtop": {
