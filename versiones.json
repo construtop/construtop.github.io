@@ -85,16 +85,17 @@
     },
     "ofitop": {
       "nombre": "OfiTop",
-      "version": "2.2.1",
-      "minima": "2.2.1",
+      "version": "2.2.2",
+      "minima": "2.2.2",
       "apk": "https://construtop.github.io/descargas/19bfbfr3md/OfiTop.apk",
       "cambios": [
+        "Viáticos en dos hojas: la plantilla de siempre con las cuentas corregidas y un resumen ligado",
+        "Lo que se debe a la oficina en rojo y lo que la oficina debe en verde",
+        "Bordes en tono suave del color de la empresa",
         "Viáticos: base recibida, consumo de cada categoría y saldo a devolver o a reembolsar",
         "El teclado sale solo con doble toque en la celda",
         "Al editar una fórmula se ven sus celdas en colores, con el nombre de cada una",
-        "Ancho de columna y alto de fila arrastrando el borde (doble toque = ajuste automático)",
-        "Combinar y centrar celdas · Ajustar texto · Alto de fila",
-        "Teclado OfiTop más compacto y con botón para ocultarlo"
+        "Ancho de columna y alto de fila arrastrando el borde (doble toque = ajuste automático)"
       ]
     },
     "survtop": {
